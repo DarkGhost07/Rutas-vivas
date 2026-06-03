@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rutas Vivas – La Peña, Sabanalarga</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --verde: #2D6A4F;
+    --verde-claro: #52B788;
+    --verde-menta: #D8F3DC;
+    --dorado: #C9A84C;
+    --tierra: #7A4F2A;
+    --crema: #FAF7F0;
+    --oscuro: #1B2E1F;
+    --gris: #6B7A6D;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--crema);
+    color: var(--oscuro);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(27,46,31,0.96);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 68px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: #fff; letter-spacing: 0.5px;
+  }
+  .nav-logo span { color: var(--verde-claro); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.8); text-decoration: none;
+    font-size: 0.875rem; letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--verde-claro); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #1B2E1F 0%, #2D6A4F 50%, #52B788 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 0 5%;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 60%, rgba(82,183,136,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(201,168,76,0.1) 0%, transparent 50%);
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid rgba(82,183,136,0.6);
+    color: var(--verde-claro);
+    font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 6px 18px; border-radius: 20px;
+    margin-bottom: 2rem; position: relative;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 900; line-height: 1.05;
+    color: #fff; position: relative;
+    max-width: 800px;
+  }
+  .hero h1 em {
+    font-style: normal; color: var(--verde-claro);
+  }
+  .hero-sub {
+    color: rgba(255,255,255,0.7); font-size: 1.1rem;
+    font-weight: 300; max-width: 560px;
+    margin: 1.5rem auto 2.5rem; line-height: 1.7;
+    position: relative;
+  }
+  .hero-eslogan {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; color: rgba(255,255,255,0.5);
+    font-size: 0.95rem; margin-top: 1rem;
+    position: relative;
+  }
+  .btn-primary {
+    background: var(--verde-claro); color: var(--oscuro);
+    font-weight: 500; font-size: 0.95rem;
+    padding: 14px 32px; border-radius: 4px;
+    text-decoration: none; display: inline-block;
+    transition: background 0.2s, transform 0.1s;
+    position: relative;
+  }
+  .btn-primary:hover { background: #fff; transform: translateY(-1px); }
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.4); color: #fff;
+    font-weight: 400; font-size: 0.95rem;
+    padding: 14px 32px; border-radius: 4px;
+    text-decoration: none; display: inline-block;
+    margin-left: 1rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--verde-claro); background: rgba(82,183,136,0.1); }
+  .hero-scroll {
+    position: absolute; bottom: 2rem;
+    display: flex; flex-direction: column; align-items: center;
+    color: rgba(255,255,255,0.4); font-size: 0.75rem; letter-spacing: 1px;
+    gap: 8px;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+  /* SECTION BASE */
+  section { padding: 100px 5%; }
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--verde); font-weight: 500; margin-bottom: 0.75rem;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; line-height: 1.2;
+    color: var(--oscuro);
+  }
+  .divider {
+    width: 48px; height: 3px;
+    background: var(--verde-claro);
+    margin: 1.25rem 0 2rem;
+  }
+
+  /* NOSOTROS */
+  .nosotros {
+    background: #fff;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .nosotros-text p {
+    color: var(--gris); line-height: 1.8; margin-bottom: 1.25rem;
+    font-size: 1rem;
+  }
+  .valores-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .valor-card {
+    background: var(--crema);
+    border-left: 3px solid var(--verde-claro);
+    padding: 1rem 1.25rem;
+  }
+  .valor-card h4 {
+    font-size: 0.85rem; font-weight: 500;
+    color: var(--verde); text-transform: uppercase;
+    letter-spacing: 0.5px; margin-bottom: 0.4rem;
+  }
+  .valor-card p { font-size: 0.82rem; color: var(--gris); line-height: 1.6; }
+
+  /* RUTAS */
+  .rutas-section { background: var(--crema); }
+  .rutas-section > .inner { max-width: 1200px; margin: 0 auto; }
+  .rutas-header { text-align: center; margin-bottom: 3.5rem; }
+  .rutas-header .divider { margin: 1.25rem auto 0; }
+  .rutas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .ruta-card {
+    background: #fff;
+    border: 1px solid rgba(45,106,79,0.12);
+    padding: 1.75rem;
+    position: relative; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .ruta-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(45,106,79,0.12); }
+  .ruta-num {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 900;
+    color: rgba(45,106,79,0.07); line-height: 1;
+  }
+  .ruta-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  margin: -1.75rem -1.75rem 1.25rem -1.75rem;
+  width: calc(100% + 3.5rem);
+}
+  .ruta-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; color: var(--oscuro);
+    margin-bottom: 0.75rem; padding-right: 2rem;
+  }
+  .ruta-card p { font-size: 0.875rem; color: var(--gris); line-height: 1.7; margin-bottom: 1.25rem; }
+  .ruta-meta { display: flex; align-items: center; justify-content: space-between; }
+  .ruta-duracion {
+    font-size: 0.8rem; color: var(--gris);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .ruta-duracion::before {
+    content: '⏱'; font-size: 0.85rem;
+  }
+  .ruta-precio {
+    font-weight: 500; color: var(--verde);
+    font-size: 1rem;
+  }
+  .plan-familiar {
+    grid-column: 1 / -1;
+    background: var(--oscuro);
+    color: #fff; padding: 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 2rem; flex-wrap: wrap;
+  }
+  .plan-familiar h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: var(--verde-claro);
+    margin-bottom: 0.5rem;
+  }
+  .plan-familiar p { font-size: 0.9rem; color: rgba(255,255,255,0.6); }
+  .plan-precio {
+    text-align: right;
+  }
+  .plan-precio .monto {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 700;
+    color: var(--dorado);
+  }
+  .plan-precio .desc { font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+
+  /* MISION VISION */
+  .mision-vision {
+    background: var(--verde);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .mv-block {
+    padding: 80px 6%;
+  }
+  .mv-block:first-child { border-right: 1px solid rgba(255,255,255,0.15); }
+  .mv-block .section-label { color: var(--verde-claro); }
+  .mv-block h2 { color: #fff; }
+  .mv-block .divider { background: var(--dorado); }
+  .mv-block p { color: rgba(255,255,255,0.75); line-height: 1.8; font-size: 0.975rem; }
+
+  /* POLITICAS */
+  .politicas-section { background: #fff; }
+  .politicas-inner {
+    max-width: 860px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;
+    margin-top: 2.5rem;
+  }
+  .politica-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1rem 1.25rem;
+    background: var(--crema);
+    border-bottom: 2px solid var(--verde-menta);
+  }
+  .politica-n {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--verde-claro); line-height: 1; flex-shrink: 0;
+  }
+  .politica-item p { font-size: 0.875rem; color: var(--gris); line-height: 1.6; }
+
+  /* TERMINOS */
+  .terminos-section { background: var(--crema); }
+  .terminos-inner { max-width: 720px; margin: 2rem auto 0; }
+  .termino-item {
+    display: flex; gap: 1.25rem; padding: 1.25rem 0;
+    border-bottom: 1px solid rgba(45,106,79,0.1);
+    align-items: flex-start;
+  }
+  .termino-item:last-child { border-bottom: none; }
+  .t-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--verde-claro); min-width: 28px;
+  }
+  .termino-item p { font-size: 0.9rem; color: var(--gris); line-height: 1.7; }
+
+  /* CTA FINAL */
+  .cta-final {
+    background: var(--oscuro);
+    text-align: center; padding: 100px 5%;
+  }
+  .cta-final h2 { color: #fff; font-size: clamp(2rem, 4vw, 2.75rem); }
+  .cta-final p { color: rgba(255,255,255,0.55); max-width: 480px; margin: 1rem auto 2.5rem; line-height: 1.7; }
+
+  /* FOOTER */
+  footer {
+    background: #0F1A11;
+    padding: 2.5rem 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    color: rgba(255,255,255,0.6); font-size: 1.1rem;
+  }
+  .footer-logo span { color: var(--verde-claro); }
+  footer p { color: rgba(255,255,255,0.3); font-size: 0.8rem; }
+
+
+
+  /* RESPONSIVE */
+  @media(max-width: 768px) {
+    .nosotros { grid-template-columns: 1fr; gap: 3rem; }
+    .mision-vision { grid-template-columns: 1fr; }
+    .mv-block:first-child { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.15); }
+    .politicas-inner { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .plan-familiar { flex-direction: column; }
+    .plan-precio { text-align: left; }
+    .hero-eslogan { font-size: 0.85rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+  <img src="img/logo.png" alt="Rutas Vivas" style="height: 45px;">
+</div>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#rutas">Rutas</a></li>
+    <li><a href="#mision">Misión</a></li>
+    <li><a href="#politicas">Políticas</a></li>
+    <li><a href="#terminos">Términos</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">La Peña, Sabanalarga · Atlántico</div>
+  <h1>Descubre la naturaleza,<br><em>vive</em> la aventura</h1>
+  <p class="hero-sub">Turismo ecológico, cultural y comunitario en uno de los destinos más únicos del Atlántico. El Cerro de La Peña y el Embalse del Guájaro te esperan.</p>
+  <div>
+    <a href="#rutas" class="btn-primary">Ver nuestras rutas</a>
+    <a href="#nosotros" class="btn-outline">Conocernos</a>
+  </div>
+  <p class="hero-eslogan">"Conecta con la historia de La Peña."</p>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    SCROLL
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section class="nosotros" id="nosotros">
+  <div class="nosotros-text">
+    <p class="section-label">Quiénes somos</p>
+    <h2>Experiencias que conectan con la esencia de La Peña</h2>
+    <div class="divider"></div>
+    <p>Somos una empresa de turismo sostenible dedicada a mostrar la belleza natural, la historia y las tradiciones de La Peña, Sabanalarga. Creemos que cada recorrido es una oportunidad de aprender, sentir y conservar.</p>
+    <p>Trabajamos de la mano de la comunidad local para ofrecer experiencias auténticas, seguras y enriquecedoras que beneficien tanto a los visitantes como a los habitantes de la región.</p>
+  </div>
+  <div>
+    <p class="section-label">Nuestros valores</p>
+    <div class="valores-grid">
+      <div class="valor-card">
+        <h4>🌿 Responsabilidad ambiental</h4>
+        <p>Protegemos los recursos naturales promoviendo prácticas de turismo sostenible.</p>
+      </div>
+      <div class="valor-card">
+        <h4>🤝 Respeto</h4>
+        <p>Valoramos la diversidad cultural y las tradiciones de la comunidad local.</p>
+      </div>
+      <div class="valor-card">
+        <h4>⭐ Calidad</h4>
+        <p>Mejoramos continuamente para brindar experiencias memorables.</p>
+      </div>
+      <div class="valor-card">
+        <h4>🛡️ Seguridad</h4>
+        <p>Priorizamos la integridad física de cada visitante en cada recorrido.</p>
+      </div>
+      <div class="valor-card">
+        <h4>💡 Honestidad</h4>
+        <p>Transparencia en información, servicios y precios. Confianza ante todo.</p>
+      </div>
+      <div class="valor-card">
+        <h4>👥 Trabajo en equipo</h4>
+        <p>Colaboramos con guías y emprendedores locales para fortalecer el turismo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISION / VISION -->
+<section class="mision-vision" id="mision">
+  <div class="mv-block">
+    <p class="section-label">Misión</p>
+    <h2>Por qué existimos</h2>
+    <div class="divider"></div>
+    <p>Promover el turismo ecológico, cultural y comunitario de La Peña, Sabanalarga, ofreciendo experiencias seguras, educativas y enriquecedoras que permitan a los visitantes descubrir la belleza natural, la historia y las tradiciones de la región, contribuyendo al desarrollo económico local y a la conservación del medio ambiente.</p>
+  </div>
+  <div class="mv-block">
+    <p class="section-label">Visión</p>
+    <h2>Hacia dónde vamos</h2>
+    <div class="divider"></div>
+    <p>Ser reconocidos como la principal empresa de turismo sostenible del Atlántico, destacándonos por la calidad de nuestros servicios, el compromiso con la conservación ambiental y el fortalecimiento de la identidad cultural de La Peña.</p>
+  </div>
+</section>
+
+<!-- RUTAS -->
+<section class="rutas-section" id="rutas">
+  <div class="inner">
+    <div class="rutas-header">
+      <p class="section-label">Lo que ofrecemos</p>
+      <h2>Nuestras rutas turísticas</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="rutas-grid">
+
+      <div class="ruta-card">
+        <div class="ruta-num">01</div>
+        <img src="img/1.jpeg" alt="Sendero Ecológico Cerro de La Peña" class="ruta-img">
+        <h3>Sendero Ecológico Cerro de La Peña</h3>
+        <p>Recorrido guiado por senderos naturales donde apreciarás la flora y fauna local, respirarás aire puro y disfrutarás de hermosos paisajes.</p>
+        <div class="ruta-meta">
+          <span class="ruta-duracion">2 horas</span>
+          <span class="ruta-precio">$25.000 COP</span>
+        </div>
+      </div>
+
+      <div class="ruta-card">
+        <div class="ruta-num">02</div>
+        <img src="img/2.jpeg" alt="Sendero Ecológico Cerro de La Peña" class="ruta-img">
+        <h3>Mirador del Cerro de La Peña</h3>
+        <p>Ascenso hasta uno de los puntos más altos para observar panorámicas del Embalse del Guájaro y los paisajes del Atlántico.</p>
+        <div class="ruta-meta">
+          <span class="ruta-duracion">1 h 30 min</span>
+          <span class="ruta-precio">$25.000 COP</span>
+        </div>
+      </div>
+
+      <div class="ruta-card">
+        <div class="ruta-num">03</div>
+        <img src="img/3.jpeg" alt="Recorrido por el Embalse del Guájaro" class="ruta-img">
+        <h3>Recorrido por el Embalse del Guájaro</h3>
+        <p>Paseo recreativo donde conocerás la importancia del embalse para la pesca, la economía y la cultura local.</p>
+        <div class="ruta-meta">
+          <span class="ruta-duracion">40 minutos</span>
+          <span class="ruta-precio">$15.000 COP</span>
+        </div>
+      </div>
+
+      <div class="ruta-card">
+        <div class="ruta-num">04</div>
+        <img src="img/4.jpeg" alt="Malecón de La Peña" class="ruta-img">
+        <h3>Malecón de La Peña</h3>
+        <p>Caminata turística para disfrutar de la gastronomía local, espacios recreativos y las hermosas vistas del embalse.</p>
+        <div class="ruta-meta">
+          <span class="ruta-duracion">1 hora</span>
+          <span class="ruta-precio">$15.000 COP</span>
+        </div>
+      </div>
+
+      <div class="ruta-card">
+        <div class="ruta-num">05</div>
+        <img src="img/5.jpeg" alt="Quebrada El Obispo" class="ruta-img">|
+        <h3>Quebrada El Obispo</h3>
+        <p>Recorrido ecológico enfocado en la biodiversidad y la observación de la naturaleza en un entorno único.</p>
+        <div class="ruta-meta">
+          <span class="ruta-duracion">2 horas</span>
+          <span class="ruta-precio">$20.000 COP</span>
+        </div>
+      </div>
+
+      <div class="ruta-card">
+        <div class="ruta-num">06</div>
+        <img src="img/6.jpeg" alt="Ruta Cultural y Paleontológica" class="ruta-img">
+        <h3>Ruta Cultural y Paleontológica</h3>
+        <p>Visita al museo paleontológico y lugares históricos donde aprenderás sobre el patrimonio cultural y científico de La Peña.</p>
+        <div class="ruta-meta">
+          <span class="ruta-duracion">2 horas</span>
+          <span class="ruta-precio">$30.000 COP</span>
+        </div>
+      </div>
+
+      <div class="ruta-card">
+        <div class="ruta-num">07</div>
+        <img src="img/7.jpeg" alt="Experiencia Pesquera Tradicional" class="ruta-img">
+        <h3>Experiencia Pesquera Tradicional</h3>
+        <p>Actividad guiada por pescadores de la comunidad para conocer técnicas artesanales y tradiciones locales auténticas.</p>
+        <div class="ruta-meta">
+          <span class="ruta-duracion">3 horas</span>
+          <span class="ruta-precio">$40.000 COP</span>
+        </div>
+      </div>
+
+          <div class="ruta-card">
+          <div class="ruta-num">08</div>
+          <img src="img/8.jpeg" alt="Puerto Bello" class="ruta-img">
+          <h3>Puerto Bello</h3>
+          <p>Atractivo turístico a orillas del Embalse del Guájaro, reconocido por sus hermosos paisajes y restaurantes con gastronomía típica de la región.</p>
+         <div class="ruta-meta">
+         <span class="ruta-duracion">2 horas</span>
+          <span class="ruta-precio">$25.000 COP</span>
+        </div>
+    </div>
+
+      <div class="plan-familiar">
+        <div>
+          <h3>🌿 Plan Familiar</h3>
+          <p>Incluye una combinación de las rutas más representativas de La Peña. La experiencia completa para toda la familia.</p>
+        </div>
+        <div class="plan-precio">
+          <div class="monto">$150.000</div>
+          <div class="desc">COP · grupos de 4 personas</div>
+        </div>
+      </div>
+
+
+
+    </div>
+  </div>
+</section>
+
+<!-- POLITICAS -->
+<section class="politicas-section" id="politicas">
+  <div style="max-width: 860px; margin: 0 auto;">
+    <p class="section-label">Cómo operamos</p>
+    <h2>Políticas corporativas</h2>
+    <div class="divider"></div>
+    <div class="politicas-inner">
+      <div class="politica-item">
+        <span class="politica-n">1</span>
+        <p>Respetar y proteger el medio ambiente durante todas las actividades turísticas.</p>
+      </div>
+      <div class="politica-item">
+        <span class="politica-n">2</span>
+        <p>No arrojar basura ni contaminar los espacios naturales.</p>
+      </div>
+      <div class="politica-item">
+        <span class="politica-n">3</span>
+        <p>Cumplir las normas de seguridad establecidas para cada recorrido.</p>
+      </div>
+      <div class="politica-item">
+        <span class="politica-n">4</span>
+        <p>Tratar con respeto a visitantes, guías y habitantes de la comunidad.</p>
+      </div>
+      <div class="politica-item">
+        <span class="politica-n">5</span>
+        <p>Promover el turismo responsable y sostenible en todo momento.</p>
+      </div>
+      <div class="politica-item">
+        <span class="politica-n">6</span>
+        <p>Cumplir los horarios establecidos para cada una de las rutas.</p>
+      </div>
+      <div class="politica-item" style="grid-column: 1 / -1;">
+        <span class="politica-n">7</span>
+        <p>Garantizar información clara y veraz sobre todos los servicios ofrecidos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TERMINOS -->
+<section class="terminos-section" id="terminos">
+  <div style="max-width: 720px; margin: 0 auto;">
+    <p class="section-label">Antes de tu visita</p>
+    <h2>Términos y condiciones</h2>
+    <div class="divider"></div>
+    <div class="terminos-inner">
+      <div class="termino-item"><span class="t-num">1</span><p>Los visitantes deben seguir las instrucciones de los guías durante todo el recorrido.</p></div>
+      <div class="termino-item"><span class="t-num">2</span><p>Los menores de edad deben estar acompañados por un adulto responsable en todo momento.</p></div>
+      <div class="termino-item"><span class="t-num">3</span><p>Está prohibido dañar la flora, la fauna o cualquier elemento natural del entorno.</p></div>
+      <div class="termino-item"><span class="t-num">4</span><p>Cada visitante es responsable de sus pertenencias personales durante el recorrido.</p></div>
+      <div class="termino-item"><span class="t-num">5</span><p>En caso de lluvias intensas o condiciones climáticas adversas, las rutas podrán ser reprogramadas.</p></div>
+      <div class="termino-item"><span class="t-num">6</span><p>No se permite el consumo de sustancias que puedan poner en riesgo la seguridad del grupo.</p></div>
+      <div class="termino-item"><span class="t-num">7</span><p>Al adquirir nuestros servicios, el visitante acepta las normas de conservación ambiental y seguridad establecidas por Rutas Vivas.</p></div>
+      <div class="termino-item"><span class="t-num">8</span><p>La empresa no se hace responsable por incidentes ocasionados por el incumplimiento de las normas de seguridad por parte del visitante.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="contacto">
+  <h2>¿Listo para tu próxima aventura?</h2>
+  <p>Únete a nosotros y descubre todo lo que La Peña tiene para ofrecerte. Naturaleza, cultura e historia en un solo destino.</p>
+  <a href="#rutas" class="btn-primary">Ver rutas disponibles</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Rutas<span>Vivas</span> — La Peña, Sabanalarga</div>
+  <p>© 2026 Rutas Vivas · Turismo Sostenible del Atlántico</p>
+</footer>
+
+</body>
+</html>
